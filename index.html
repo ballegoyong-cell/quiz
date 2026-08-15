@@ -24,7 +24,7 @@ h2{color:#0a5c2f;}
 <body>
 
 <div class="quiz-box">
-<h2>3 Strike Quiz - Basic Sience</h2>
+<h2>3 Strike Quiz - Basic Science</h2>
 <button id="startBtn">Start Quiz</button>
 <button id="skipBtn" disabled>Skip</button>
 <div id="strikes" style="display:none;">Strikes: <span>0</span>/3</div>
@@ -78,19 +78,73 @@ const voiceOvers = [
   new Audio("audio/vo4.mp3")
 ];
 
-let quiz=[
-{question:"Which planet is known as the Red Planet?",choices:["Earth","Mars","Jupiter","Venus"],answer:1},
-{question:"What do plants need to make their own food?",choices:["Sunlight","Sand","Plastic","Metal"],answer:0},
-{question:"What is the largest organ of the human body?",choices:["Heart","Brain","Skin","Lungs"],answer:2},
-{question:"How many legs does a spider have?",choices:["6","8","10","12"],answer:1},
-{question:"What gas do humans need to breathe?",choices:["Carbon dioxide","Oxygen","Hydrogen","Nitrogen"],answer:1},
-{question:"What is H₂O commonly known as?",choices:["Salt","Water","Oxygen","Sugar"],answer:1},
-{question:"Which part of a plant absorbs water from the soil?",choices:["Flower","Leaf","Root","Fruit"],answer:2},
-{question:"What force pulls objects toward the Earth?",choices:["Magnetism","Gravity","Friction","Electricity"],answer:1},
-{question:"How many planets are in our Solar System?",choices:["7","8","9","10"],answer:1},
-{question:"Which organ pumps blood throughout the human body?",choices:["Lungs","Brain","Heart","Stomach"],answer:2}
-];
+let quiz = [
+  {question:"Which planet is known as the Red Planet?",choices:["Earth","Mars","Jupiter","Venus"],answer:1},
+  {question:"What gas do humans need to breathe?",choices:["Carbon dioxide","Oxygen","Hydrogen","Helium"],answer:1},
+  {question:"What is H₂O commonly called?",choices:["Salt","Water","Oxygen","Sugar"],answer:1},
+  {question:"How many legs does a spider have?",choices:["6","8","10","12"],answer:1},
+  {question:"Which organ pumps blood around the body?",choices:["Brain","Heart","Lungs","Stomach"],answer:1},
+  {question:"What force pulls objects toward Earth?",choices:["Friction","Gravity","Magnetism","Electricity"],answer:1},
+  {question:"How many planets are in our Solar System?",choices:["7","8","9","10"],answer:1},
+  {question:"Which part of a plant absorbs water from the soil?",choices:["Flower","Leaf","Root","Fruit"],answer:2},
+  {question:"What do plants use to make their own food?",choices:["Photosynthesis","Digestion","Respiration","Evaporation"],answer:0},
+  {question:"What is the largest organ of the human body?",choices:["Heart","Brain","Skin","Liver"],answer:2},
 
+  {question:"Which star is closest to Earth?",choices:["Moon","Sun","Sirius","Polaris"],answer:1},
+  {question:"What do we call animals that eat only plants?",choices:["Carnivores","Herbivores","Omnivores","Insectivores"],answer:1},
+  {question:"What do we call animals that eat meat?",choices:["Herbivores","Carnivores","Omnivores","Producers"],answer:1},
+  {question:"Which sense organ is used for seeing?",choices:["Ear","Nose","Eye","Tongue"],answer:2},
+  {question:"Which sense organ is used for hearing?",choices:["Eye","Ear","Skin","Nose"],answer:1},
+  {question:"Which organ helps us breathe?",choices:["Heart","Lungs","Stomach","Kidney"],answer:1},
+  {question:"What is the natural satellite of Earth?",choices:["Mars","Sun","Moon","Venus"],answer:2},
+  {question:"Which planet is closest to the Sun?",choices:["Earth","Mercury","Mars","Jupiter"],answer:1},
+  {question:"Which planet is the largest in our Solar System?",choices:["Earth","Saturn","Jupiter","Neptune"],answer:2},
+  {question:"What is the boiling point of water at sea level?",choices:["50°C","75°C","100°C","150°C"],answer:2},
+
+  {question:"What is the freezing point of water?",choices:["0°C","10°C","50°C","100°C"],answer:0},
+  {question:"Which state of matter has a definite shape?",choices:["Liquid","Gas","Solid","Plasma"],answer:2},
+  {question:"Which state of matter takes the shape of its container?",choices:["Solid","Liquid","Rock","Ice"],answer:1},
+  {question:"Which state of matter spreads to fill its container?",choices:["Solid","Liquid","Gas","Ice"],answer:2},
+  {question:"What do we call water changing into vapor?",choices:["Freezing","Melting","Evaporation","Condensation"],answer:2},
+  {question:"What do we call water vapor changing into liquid?",choices:["Evaporation","Condensation","Freezing","Melting"],answer:1},
+  {question:"What is the main source of energy for Earth?",choices:["Moon","Sun","Wind","Ocean"],answer:1},
+  {question:"Which instrument measures temperature?",choices:["Ruler","Thermometer","Compass","Scale"],answer:1},
+  {question:"Which instrument is used to measure length?",choices:["Thermometer","Ruler","Clock","Barometer"],answer:1},
+  {question:"What do magnets attract?",choices:["Wood","Plastic","Iron","Paper"],answer:2},
+
+  {question:"Which body part helps you think?",choices:["Heart","Brain","Lungs","Stomach"],answer:1},
+  {question:"How many bones are in an adult human body approximately?",choices:["106","206","306","406"],answer:1},
+  {question:"Which organ helps digest food?",choices:["Stomach","Heart","Brain","Lungs"],answer:0},
+  {question:"Which organ removes waste from the blood?",choices:["Kidneys","Heart","Brain","Lungs"],answer:0},
+  {question:"What is the hard outer covering of a tree called?",choices:["Root","Bark","Flower","Seed"],answer:1},
+  {question:"Which part of a plant usually makes food?",choices:["Roots","Leaves","Flowers","Seeds"],answer:1},
+  {question:"What part of a flower can develop into a fruit?",choices:["Petal","Stem","Ovary","Leaf"],answer:2},
+  {question:"What do bees collect from flowers?",choices:["Milk","Nectar","Salt","Water"],answer:1},
+  {question:"Which animal is a mammal?",choices:["Frog","Chicken","Dolphin","Snake"],answer:2},
+  {question:"Which animal lays eggs?",choices:["Dog","Cat","Chicken","Cow"],answer:2},
+
+  {question:"What is Earth surrounded by?",choices:["Atmosphere","Plastic","Glass","Metal"],answer:0},
+  {question:"What causes day and night?",choices:["Earth's rotation","Moon's rotation","Rain","Wind"],answer:0},
+  {question:"How long does Earth take to rotate once?",choices:["12 hours","24 hours","48 hours","7 days"],answer:1},
+  {question:"What causes the seasons?",choices:["Earth's tilt and orbit","Rain","Moonlight","Ocean waves"],answer:0},
+  {question:"What is a scientist who studies living things called?",choices:["Biologist","Astronaut","Geologist","Meteorologist"],answer:0},
+  {question:"What is a scientist who studies weather called?",choices:["Biologist","Meteorologist","Physicist","Chemist"],answer:1},
+  {question:"What do we call the study of living things?",choices:["Biology","Geology","Astronomy","Physics"],answer:0},
+  {question:"What do we call the study of stars and planets?",choices:["Biology","Astronomy","Chemistry","Botany"],answer:1},
+  {question:"Which material is transparent?",choices:["Wood","Glass","Stone","Metal"],answer:1},
+  {question:"Which source of energy comes from moving air?",choices:["Wind","Coal","Oil","Gas"],answer:0}
+];
+// PILI NG 10 RANDOM QUESTIONS MULA SA 50
+function getRandomQuestions(questions, count) {
+  let shuffled = [...questions];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled.slice(0, count);
+}
 let current=0, score=0, strikes=0;
 
 /* START BUTTON */
@@ -154,10 +208,22 @@ skipBtn.onclick = () => {
   startGame();
 };
 
-/* START GAME */
 function startGame(){
+
+  // RESET GAME
+  current = 0;
+  score = 0;
+  strikes = 0;
+
+  // PUMILI NG 10 RANDOM QUESTIONS MULA SA 50
+  quiz = getRandomQuestions(quiz, 10);
+
+  document.querySelector("#score span").innerText = score;
+  document.querySelector("#strikes span").innerText = strikes;
+
   document.getElementById("strikes").style.display="block";
   document.getElementById("score").style.display="block";
+
   loadQuestion();
 }
 
